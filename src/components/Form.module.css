@@ -1,0 +1,164 @@
+/* ===== CSS ПЕРЕМЕННЫЕ ===== */
+:root {
+    --color-border-checkbox: #f2e58e;
+    --color-bg-checkbox: #fffaca;
+    --color-checkmark: #99378f;
+    --shadow-inset: inset 0 2px 2px 0 rgba(0, 0, 0, 0.15);
+    --shadow-card: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+    --shadow-button: 0 8px 10px 0 rgba(0, 0, 0, 0.2);
+    --shadow-button-inset: inset 0 -13px 7px 0 rgba(0, 0, 0, 0.2);
+    --color-text-primary: #1a1919;
+    --color-text-secondary: #767676;
+    --color-text-dark: #2f2f2f;
+    --color-bg-additional: #fff9c8;
+    --color-bg-card: #fafaf8;
+    --color-button-hover: #5f308b;
+}
+
+/* ===== ОСНОВНЫЕ КОМПОНЕНТЫ ===== */
+.leftPart {
+    width: 206px;
+    min-width: 206px;
+}
+
+.label {
+    width: 100%;
+    align-content: center;
+    margin-right: 16px;
+    color: var(--color-text-primary);
+}
+
+.labelComment {
+    align-content: start;
+}
+
+/* ===== ПОЛЯ ВВОДА ===== */
+.textField :global(.TextField-Input::placeholder),
+.textFieldComment :global(.TextField-InputContainer textarea::placeholder) {
+    color: var(--color-text-secondary);
+    font-weight: 400;
+}
+
+.textField :global(.TextField-InputContainer),
+.textField :global(.TextField-Input) {
+    min-height: 30px;
+}
+
+.textFieldComment :global(.TextField-InputContainer),
+.textField :global(.TextField-InputContainer) {
+    box-shadow: var(--shadow-inset);
+    margin-right: 138px;
+    border-radius: 0;
+    border: none;
+}
+
+/* ===== БЛОКИ ===== */
+.additionalBlock {
+    background-color: var(--color-bg-additional);
+    box-shadow: var(--shadow-card);
+}
+
+.cardBlock {
+    background-color: var(--color-bg-card);
+    margin-left: 48px;
+    margin-right: 48px;
+}
+
+.indentedText {
+    color: var(--color-text-dark);
+    text-shadow: 0 1px 0 #fff;
+}
+
+/* ===== КНОПКИ ===== */
+.sendButton {
+    box-shadow: var(--shadow-button), var(--shadow-button-inset);
+    width: 280px;
+}
+
+.sendButton:hover {
+    background-color: var(--color-button-hover);
+    box-shadow: var(--shadow-button), var(--shadow-button-inset);
+}
+
+.sendButton :global(.Button-Label) {
+    text-shadow: 0 -1px 1px black;
+}
+
+.colorButton {
+    width: 54px;
+    height: 30px;
+    cursor: pointer;
+    box-shadow: var(--shadow-inset);
+    border: none;
+}
+
+/* ===== ОБЩИЕ СТИЛИ ДЛЯ КАСТОМНЫХ INPUT ===== */
+.checkbox,
+.radio {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--color-border-checkbox);
+    background-color: var(--color-bg-checkbox);
+    cursor: pointer;
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+.checkbox:hover,
+.checkbox:checked:hover,
+.radio:hover,
+.radio:checked:hover {
+    border-color: var(--color-border-checkbox);
+    background-color: var(--color-bg-checkbox);
+}
+
+.checkbox:focus-visible,
+.radio:focus-visible {
+    outline: 2px solid var(--color-border-checkbox);
+    outline-offset: 2px;
+}
+
+/* ===== ЧЕКБОКС ===== */
+.checkbox {
+    border-radius: 4px;
+}
+
+.checkbox:checked::after {
+    content: '';
+    position: absolute;
+    top: 1px;
+    left: 4px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--color-checkmark);
+    border-width: 0 2px 2px 0;
+    transform: rotate(35deg);
+}
+
+/* ===== РАДИО-КНОПКА ===== */
+.radio {
+    border-radius: 50%;
+}
+
+.radio:checked {
+    border-color: var(--color-border-checkbox);
+    background-color: var(--color-bg-checkbox);
+}
+
+.radio:checked::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-checkmark);
+    border-radius: 50%;
+}
+
+.radio:disabled {
+    cursor: not-allowed;
+    filter: grayscale();
+}

@@ -1,0 +1,117 @@
+/* SVG фильтр для эффекта шума */
+.noise-filter {
+  display: none;
+}
+
+/* Определение SVG фильтра шума */
+.noise-filter-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Фильтр для шума с турбулентностью */
+.noise-filter-svg filter#noise {
+  filter: url(#noise);
+}
+
+/* Data URI SVG фильтр шума для использования в CSS */
+:root {
+  --noise-filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise' x='0%25' y='0%25' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeBlend mode='multiply' in='SourceGraphic'/%3E%3C/filter%3E%3C/svg%3E#noise");
+}
+
+/* Стили для кнопки с эффектом вдавливания */
+.button {
+    /* Оформления цветов */
+    /*
+    --button-color              Цвет текста кнопки
+    --button-bg-color           Цвет фона кнопки
+    --button-color-hover        Цвет текста при наведении на кнопку
+    --button-bg-color-hover     Цвет фона при наведении на кнопку
+    --button-color-pressed      Цвет текста нажатой кнопки
+    --button-color-activated    Цвет текста кнопки с признаком active
+    --button-bg-color-activated Цвет фона кнопки с признаком active
+*/
+    --button-text-color: #ffffff;
+    --button-bg-primary: rgb(72, 116, 170);
+
+    --button-color: var(--button-text-color) !important;
+    --button-bg-color: var(--button-bg-primary) !important;
+    --button-color-hover: var(--button-text-color) !important;
+    --button-bg-color-hover: var(--button-bg-primary) !important;
+    --button-color-pressed: var(--button-text-color) !important;
+    --button-color-activated: var(--button-text-color) !important;
+    --button-bg-color-activated: var(--button-bg-primary) !important;
+    --button-border-color: var(--button-bg-primary) !important;
+
+    border: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 16px !important;
+    padding: 0 21px !important; /* Отступы от лейбла внутри кнопки */
+    height: 33px !important;
+    min-height: 33px !important;
+    /* Тень от кнопки и эффект вдавливания (внутренняя тень) */
+    box-shadow:
+        inset 0px 0px 2px 1px hsl(0deg 0% 100% / 49%),
+        0px 1px 1px 0px rgb(0 0 0 / 42%) !important;
+    /* шрифт */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    text-shadow: 0px 0px 2px rgba(0, 0, 0, 0.6) !important;
+    /* Плавные переходы */
+    transition: all 0.2s ease !important;
+}
+
+/* при наведении */
+.button:hover {
+    transform: translateY(-1px) !important;
+    filter: brightness(1.15) !important;
+}
+
+/* при нажатии */
+.button:active {
+    box-shadow: inset 0px 0px 2px 3px rgba(0, 0, 0, 0.2) !important;
+    transform: translateY(1px) !important;
+    filter: brightness(0.9) !important;
+}
+
+/* Для отключенной кнопки */
+.button:disabled {
+    opacity: 0.5 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+/* градиент */
+.button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, #feffff0a, #ffffff18);
+    z-index: 1;
+}
+
+/* шум */
+.button::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    background: transparent;
+    /* Применяем SVG-фильтр шума */
+    filter: var(--noise-filter);
+    opacity: 0.12;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    z-index: 2;
+}
